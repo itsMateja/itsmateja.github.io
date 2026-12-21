@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Dayline · Personal planner</title>
+<meta name="theme-color" content="#fcfbf8">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Dayline">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="day.css">
+<script defer src="planner.js"></script><script defer src="day.js"></script>
+</head>
+<body>
+<div id="shell">
+<header><div class="brand"><img src="icon-180.png" alt="" width="31" height="31">Dayline</div>
+<div class="line"><button id="prefs" aria-label="Settings and imports" title="Settings and imports"></button><button id="create" aria-label="Add item"></button></div></header>
+<main><div id="left"><div class="scape"><div><span id="stamp"></span><h1 id="heading"></h1></div></div>
+<div id="calendar"></div></div>
+<section id="list" aria-label="Your schedule"></section></main>
+<nav aria-label="Planner views"></nav>
+</div>
+<dialog id="sheet" aria-labelledby="sheetTitle"></dialog>
+<div role="status" id="message" hidden></div>
+<input id="fileInput" type="file" accept=".ics,.ical,.json,text/calendar,application/json" hidden>
+</body></html>

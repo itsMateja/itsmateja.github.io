@@ -5,9 +5,9 @@ const projects=[
   {id:'service',name:'Service Tracker',stack:'C# · ASP.NET Core',type:'Web application',repo:'itsMateja/ServiceTracker',summary:'A job tracker for small service businesses, from quote to invoice.',description:'I built a web app to track clients, service requests, appointments, and invoices. The dashboard shows what’s scheduled today and which jobs need attention. ASP.NET Identity manages access for admins and users.',demo:'Service workflow',setup:service},
   {id:'trip',name:'PinMyTrip',stack:'SwiftUI · Core Data · WidgetKit',type:'iOS · Team project',repo:'Youstina1811/PinMyTrip',summary:'A travel map for saving and organizing places to visit.',description:'Our iOS app lets travellers save a place with a category, title, and note. I built the Core Data model and pin editing views, connected them to the view model, and helped configure the map. A widget shows the number of places saved in each category.',demo:'Trip planner',setup:pinDemo},
   {id:'inventory',name:'Inventory Automation',stack:'TypeScript · Excel Office Scripts',type:'Automation · Maxxim Motorsports',repo:'itsMateja/Maxxim_Macros',summary:'Excel scripts that clean inventory exports and flag duplicate SKUs.',description:'At Maxxim Motorsports, I wrote Office Scripts to clean MicroBiz exports, check vendor lists, and prepare imports. The scripts look up columns by name so a changed column order won’t break the workflow. The team saved about 15 hours a week on loading and searching.',demo:'Inventory cleanup',setup:cleaner},
-  {id:'bikes',name:'Bike Rental Forecast',stack:'Python · PyCaret · Random Forest',type:'Machine learning',repo:'itsMateja/Bike-Sharing-AI-Model-Regression',video:'https://youtu.be/X0IgtdmV958',summary:'A model that predicts hourly bike rentals from weather and time.',description:'I compared linear regression, ridge regression, and random forest on 17,379 hourly records from Washington, D.C. I used five-fold cross-validation and kept 20% of the data separate for testing. Random forest performed best on that test set.',demo:'Random forest results',setup:results}
+  {id:'dayline',name:'Dayline',stack:'Swift · EventKit · WebKit',type:'iPhone · Personal organizer',summary:'A voice planner for deadlines, tasks and Marketplace pickups.',description:'I built Dayline because it’s easy to agree on a pickup in Messenger and forget to put it on my calendar. It keeps proposed times separate from confirmed ones. The iPhone project adds speech recognition, Calendar, Reminders and local alerts. The web version works without a sign-in.',demo:'Dayline',setup:daylineDemo}
 ];
-const scenes=['assets/eyesopen.webp','assets/infotainment.webp','assets/service.webp','assets/trip.webp','assets/inventory.webp','assets/bikes.webp'];
+const scenes=['assets/eyesopen.webp','assets/infotainment.webp','assets/service.webp','assets/trip.webp','assets/inventory.webp','assets/dayline.webp'];
 function cover(i){
   return '<span class="cover" aria-hidden="true" style="--scene:url('+scenes[i]+')"></span>';
 }
@@ -35,7 +35,7 @@ const chapters=[
   ['#ffc077','When I take in a repair, I want the estimate, appointment and final bill tied to the same job. That’s what I built Service Tracker around.','Pick a repair, book a time and take it all the way to a paid invoice.','Follow the battery replacement from quote to payment. Booked slots disappear from other jobs. Parts and labour stay editable until you issue the invoice, which keeps the final total fixed.'],
   ['#89f5d5','I built the data model and pin editor for our iOS travel map. A saved pin carries the details that make a place worth going back to.','Tap the lake map to drop a pin. Add a note, then filter the places you’ve saved.','The map and the edit view both need to reflect the same saved place. I connected the views through a view model backed by Core Data. Edit a category here and watch the category counts change.'],
   ['#82efb4','I wrote Excel scripts for the parts counter at Maxxim Motorsports. Cleaning vendor lists and inventory exports saved the team about 15 hours a week.','Run the scripts, adjust the markup and choose which duplicate to keep before exporting.','The pricing script only raises prices. It compares cost plus markup against the minimum advertised price (MAP), rounds to a .99 ending and keeps any higher current price. A separate check flags slow stock.'],
-  ['#ffb7d5','I trained three models to predict bike rentals across Washington, D.C. The best one missed by about 24 rentals per hour on average.','Select a test hour to see the prediction error, or compare the models across five validation folds.','The casual and registered rider counts add up to the target, so I excluded both. The test split samples hours from the same two years. The result measures performance on unseen hours in this dataset. Forecasting another year would need a separate test.']
+  ['#ffcc91','I built a planner for the things I forget between conversations. I can say what I need to do, check when I’m free and keep track of Marketplace pickups.','Try “Find 25 minutes tomorrow” or add a proposed pickup. Open Dayline to keep your own list.','The voice parser handles common dates and times on the device. I show a preview before saving and flag calendar overlaps. The iPhone app can use Apple Intelligence for ideas on supported devices. The web version includes built-in suggestions.']
 ];
 const roomArrow=line('M5 12h14m-6-6 6 6-6 6'), roomBack=line('M19 12H5m6-6-6 6 6 6');
 const safeText=t=>String(t).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
@@ -61,7 +61,7 @@ function projectDetails(p,mode='push'){
   }
   dialog.dataset.projectId=p.id;
   const link=(url,label,icon)=>`<a href="${url}" target="_blank" rel="noopener">${icon}${label}</a>`;
-  const code=p.repo?link('https://github.com/'+p.repo,'View code',icons.github):'';
+  const code=p.id==='dayline'?link('https://itsmateja.github.io/dayline/','Open Dayline',roomArrow):p.repo?link('https://github.com/'+p.repo,'View code',icons.github):'';
   const movie=p.video?link(p.video,'Walkthrough',line('M7 4v16l12-8z')):'';
   document.title=p.name+' — Mateja Markovic';
   const content=`<div class="room" data-room="${p.id}" style="--scene:url(${scenes[i]});--tone:${tint}">
@@ -80,7 +80,7 @@ function projectDetails(p,mode='push'){
       </div>
       <div class="machine">
        <div class="device"><div id="play"></div></div>
-       <div class="simline"><span>${p.id==='bikes'?'Notebook results · 2011–12':'Interactive demo · Sample data'}</span><button id="resetRoom">${line('M3 11a9 9 0 1 1 2 7M3 4v7h7')}Reset</button></div>
+       <div class="simline"><span>${p.id==='dayline'?'Sandbox · Resets on exit':'Interactive demo · Sample data'}</span><button id="resetRoom">${line('M3 11a9 9 0 1 1 2 7M3 4v7h7')}Reset</button></div>
       </div>
       <div class="behind">
        <div class="roomActions"><button id="notesBtn" aria-expanded="false" aria-controls="notesRoom">${icons.plus}Build notes</button>${code}${movie}
@@ -375,37 +375,10 @@ function cleaner(el){
   update()
 }
 
-function results(el){
-  // Five individual predictions from the saved test output. The bars are independent samples.
-  const samples=[
-    [12830,'Jun 2012','19:00',425,379.70],[8688,'Jan 2012','20:00',88,97.23],
-    [7091,'Oct 2011','02:00',4,12.54],[12230,'May 2012','19:00',526,530.30],[431,'Jan 2011','00:00',13,14.79]
-  ];
-  const scores=[['Random forest',.9406,26.7994,44.2809],['Ridge',.3187,113.5029,150.2696],['Linear regression',.3186,113.5120,150.2784]];
-  const names=['R²','MAE','RMSE'],test=['0.9488','24.35','40.28'];
-  const descriptions=['Share of variation in hourly rentals explained by the model. Higher is better.','Average absolute error in rentals per hour. Lower is better.','Error in rentals per hour, with extra weight on larger misses. Lower is better.'];
-  let tab=0,index=0,metric=1;
-  function draw(){
-    const [id,month,time,actual,forecast]=samples[index],diff=forecast-actual;
-    const high=Math.max(...scores.map(row=>row[metric+1]));
-    el.innerHTML=`<div class="forecastRoom">
-      <div class="workHeader"><h3>DC bike share</h3><small>17,379 hours</small></div>
-      ${choice(['Test hours','Model comparison'],tab,'Results view')}
-      ${tab===0?`<div class="legendRoom"><span>Actual</span><span>Predicted</span><small>Rentals / hour</small></div>
-        <div class="chartRoom">${samples.map(([n,date,hour,count,pred],i)=>`<button aria-label="${date}, ${hour}, ${count} actual rentals" aria-pressed="${i===index}">
-          <div><i style="height:${count/5.7}%"></i><i style="height:${pred/5.7}%"></i></div><small>${hour}</small></button>`).join('')}</div>
-        <div class="resultLine" role="status"><small>#${id} · ${month} · ${time}</small>
-          <div><b>${actual}<small>Actual</small></b><b>${forecast.toFixed(2)}<small>Predicted</small></b><b>${diff>0?'+':''}${diff.toFixed(2)}<small>Error</small></b></div></div>
-        <small>Five test samples from the random forest notebook. Each pair shows a separate hour.</small>`:
-        `<div class="scoresRoom"><small>Five-fold cross-validation · ${names[metric]}</small>
-         ${scores.map(row=>`<div class="rowScore"><div>${row[0]}<b>${row[metric+1].toFixed(4)}</b></div><i style="width:${100*row[metric+1]/high}%"></i></div>`).join('')}</div>`}
-      <div class="holdoutRoom"><small>Random forest · 20% held out for testing</small>
-        <div class="metricRoom">${names.map((m,i)=>`<button aria-pressed="${metric===i}">${m}<strong>${test[i]}</strong></button>`).join('')}</div>
-        <small role="status">${descriptions[metric]}</small></div>
-    </div>`;
-    buttonsOn(el,'.segmented button',i=>{tab=i;draw()});
-    buttonsOn(el,'.chartRoom button',i=>{index=i;draw()});
-    buttonsOn(el,'.metricRoom button',i=>{metric=i;draw()});
-  }
-  draw()
+function daylineDemo(el){
+  const frame=document.createElement('iframe');
+  frame.title='Dayline sample planner';
+  frame.src='dayline/?demo';
+  frame.allow='microphone';
+  el.replaceChildren(frame);
 }
