@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#050612">
+<title>Mateja Markovic — Software Developer</title>
+<meta name="description" content="Jump between the planets of Mateja Markovic’s interactive portfolio. Try six software projects, visit the motion lab, or fly through an asteroid field.">
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="preload" href="assets/sun.webp" as="image">
+<link rel="preload" href="assets/origin.webp" as="image">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="interactive.css">
+<link rel="stylesheet" href="lab.css">
+<link rel="stylesheet" href="showcase.css">
+<script src="desk.js" defer></script>
+<script src="projects.js" defer></script>
+<script src="lab.js" defer></script>
+<script src="game.js" defer></script>
+<script src="solar.js" defer></script>
+<script src="orbit.js" defer></script>
+</head>
+<body>
+<div class="cosmos" aria-hidden="true"></div>
+<canvas id="stars" aria-hidden="true"></canvas>
+<a class="skip" href="#projects">Skip to projects</a>
+<header class="mast">
+  <a class="logo" href="#home" aria-label="Mateja Markovic, home"><img src="assets/mark.svg" width="76" height="38" alt="MM"></a>
+  <nav id="nav" aria-label="Main navigation">
+    <a href="#home">Solar system</a><a href="#projects">Projects</a><a href="#about">About</a><a href="#experience">Experience</a><a href="#lab" class="mobile">Motion Lab</a><a href="#contact">Contact</a>
+  </nav>
+  <div class="controls">
+    <button class="audio" id="audio" title="Turn sound on" aria-label="Turn sound on" aria-pressed="false"><i></i><i></i><i></i><i></i><i></i></button>
+    <a class="arcade-link trace" href="#arcade"><span data-icon="pad"></span><span>Play game</span></a>
+    <button id="menu" aria-label="Menu" aria-expanded="false" aria-controls="nav" class="iconbtn mobile"><span data-icon="menu"></span></button>
+  </div>
+</header>
+<main>
+  <section id="home" aria-labelledby="name">
+    <div class="hero">
+      <div class="intro">
+        <div class="role"><i class="spark"></i><span id="profession">Software Developer</span></div>
+        <h1 id="name">Mateja<br><span>Markovic</span><b>.</b></h1>
+        <p>I build mobile apps, web tools, and custom PCs.<br>Based in Ontario, Canada.</p>
+        <div class="ctas">
+          <a href="#projects" class="btn primary relay"><span data-icon="rocket"></span>Explore projects</a>
+          <a class="btn secondary lift" href="assets/Mateja-Markovic-Public-Resume.pdf" download="Mateja-Markovic-Resume.pdf"><span data-icon="download"></span>Résumé</a>
+        </div>
+      </div>
+      <div id="system" role="group" aria-label="Interactive solar system" aria-describedby="orbit-help">
+        <div class="scene">
+          <canvas id="paths" aria-hidden="true"></canvas>
+          <div class="sun" aria-hidden="true"><img src="assets/sun.webp" alt="" draggable="false"></div>
+          <nav id="planets" aria-label="Planet destinations">
+            <a href="#projects" data-color="#b8a2ff"><span><img src="assets/origin.webp" fetchpriority="high" alt="" draggable="false"></span><b>Projects</b></a>
+            <a href="#about" data-color="#69e8c6"><span><img src="assets/terra.webp" alt="" draggable="false"></span><b>About me</b></a>
+            <a href="#experience" data-color="#ffd397"><span><img src="assets/atlas.webp" alt="" draggable="false"></span><b>Experience</b></a>
+            <a href="#lab" data-color="#ff80c5"><span><img src="assets/bloom.webp" alt="" draggable="false"></span><b>Motion Lab</b></a>
+            <a href="#arcade" data-color="#88e7ff"><span><img src="assets/frost.webp" alt="" draggable="false"></span><b>Arcade</b></a>
+            <a href="#contact" data-color="#ffa478"><span><img src="assets/ember.webp" alt="" draggable="false"></span><b>Contact</b></a>
+          </nav>
+          <img id="satellite" src="assets/luna.webp" alt="" draggable="false">
+        </div>
+      </div>
+      <a id="pilot" href="#about" aria-label="Meet Mateja"><img src="assets/pilot.webp" draggable="false" alt="Astronaut in a Canadian spacesuit"></a>
+    </div>
+    <div class="map">
+      <div class="flight-controls">
+        <button class="iconbtn" id="still" title="Pause orbits" aria-label="Pause orbits"><span data-icon="pause"></span></button>
+        <span id="orbit-help">Drag to orbit <i></i> Select a planet to jump</span>
+        <button class="iconbtn" id="center" title="Reset view" aria-label="Reset view"><span data-icon="replay"></span></button>
+      </div>
+      <div class="coordinates"><span data-icon="globe"></span><span>Toronto, ON<br><time id="time"></time></span></div>
+      <div class="socials">
+        <a href="https://github.com/itsMateja" aria-label="GitHub" rel="noopener" target="_blank"><span data-icon="github"></span></a>
+        <a href="https://www.linkedin.com/in/mateja-markovic04" aria-label="LinkedIn" rel="noopener" target="_blank"><span data-icon="linkedin"></span></a>
+        <a href="mailto:markomat@sheridancollege.ca" aria-label="Email"><span data-icon="mail"></span></a>
+      </div>
+    </div>
+  </section>
+  <div id="world" hidden>
+    <div class="horizon" aria-hidden="true"></div>
+    <div class="return"><a href="#home" class="back"><span data-icon="orbit"></span>Return to orbit</a><span id="visited" aria-live="polite"></span></div>
+    <section id="projects" hidden aria-labelledby="project-title">
+      <div class="head"><h2 id="project-title">Selected projects<b>.</b></h2>
+        <div class="views" role="group" aria-label="Project layout">
+          <button class="iconbtn" aria-label="Filmstrip view" title="Filmstrip" aria-pressed="true" data-view="film"><span data-icon="film"></span></button>
+          <button class="iconbtn" aria-label="Project planets" title="Project planets" aria-pressed="false" data-view="galaxy"><span data-icon="orbit"></span></button>
+          <button class="iconbtn" aria-label="Grid view" title="Grid" aria-pressed="false" data-view="grid"><span data-icon="grid"></span></button>
+          <button class="iconbtn" aria-label="List view" title="List" aria-pressed="false" data-view="list"><span data-icon="list"></span></button>
+        </div>
+      </div>
+      <div id="gallery" class="film"></div>
+      <a class="github-link underline" href="https://github.com/itsMateja" target="_blank" rel="noopener"><span data-icon="github"></span>More on GitHub</a>
+    </section>
+    <section id="about" hidden aria-labelledby="bio-title">
+      <div class="biography">
+        <div><h2 id="bio-title">About me<b>.</b></h2>
+          <p>I started building and fixing computers in Etobicoke. Since 2018, I’ve assembled or repaired over 200 PCs. Sometimes the fix is a BIOS setting. Other times I’m working on a circuit board.</p>
+          <p>I’m in my fourth year of Mobile Computing at Sheridan College. I like writing software for things I know firsthand, like a car’s dashboard or the parts counter at a motorsports shop.</p>
+          <details><summary>My toolkit <span data-icon="plus"></span></summary>
+          <dl><dt>Mobile</dt><dd>Kotlin, Jetpack Compose, SwiftUI, Core Data</dd><dt>Web</dt><dd>C#, ASP.NET Core, JavaScript, Node.js, Express</dd><dt>Data</dt><dd>Python, pandas, SQL, PL/SQL, MongoDB</dd><dt>Tools</dt><dd>Git, GitHub Actions, Jira, Android Studio</dd></dl></details>
+          <details><summary>Education <span data-icon="plus"></span></summary><p>Honours Bachelor of Computer Science, Mobile Computing<br>Sheridan College, Oakville · 2023 to present</p></details>
+        </div>
+        <div class="studio"><div id="desk" role="group" aria-label="Interactive workstation">
+        <img class="art" src="assets/workstation.webp" width="1536" height="1024" alt="Pixel art of my coding desk with a custom PC, coffee, a plant and headphones." fetchpriority="high">
+        <div class="leds"></div>
+        <div class="steam" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="caret" aria-hidden="true"></div>
+        <button data-act="terminal" class="hot screen" aria-label="Open portfolio terminal"><span>Terminal</span></button>
+        <button data-act="lights" class="hot tower" aria-label="Change PC lighting"><span>RGB lights</span></button>
+        <button data-act="water" class="hot plant" aria-label="Water the plant"><span>Water me</span></button>
+        <button data-act="coffee" class="hot mug" aria-label="Take a coffee break"><span>Coffee break</span></button>
+        <button data-act="music" class="hot phones" aria-label="Play music" aria-pressed="false"><span>Play music</span></button>
+        <button data-act="terminal" class="hot keys" aria-label="Open terminal from keyboard" tabindex="-1"><span>Terminal</span></button>
+        <button data-act="projects" class="hot mouse" aria-label="Explore projects"><span>Projects</span></button>
+      </div>
+      <div class="hint"><button id="discover" aria-expanded="false" aria-controls="desk"><span data-icon="cursor"></span><span>Click around my desk</span></button></div></div>
+      </div>
+    </section>
+    <section id="experience" hidden aria-labelledby="xp-title">
+      <div class="head"><h2 id="xp-title">Experience<b>.</b></h2><a class="btn secondary lift" href="assets/Mateja-Markovic-Public-Resume.pdf" download="Mateja-Markovic-Resume.pdf"><span data-icon="download"></span>Résumé</a></div>
+      <div class="roles">
+   <article><div class="date">Apr – Aug 2026</div><div><h3>IT Systems Specialist <span>· Co-op</span></h3><strong>Maxxim Motorsports</strong><p>I managed the MicroBiz inventory database and wrote Excel scripts that saved the team about 15 hours a week on imports and searches.</p><button class="inline" data-project="inventory">Try the inventory demo</button></div></article>
+   <article><div class="date">Jan 2018 – Present</div><div><h3>Computer Technician</h3><strong>M.Tech.Co · Self-employed</strong><p>I build PCs, diagnose hardware and software faults, and walk customers through their repair options.</p></div></article>
+   <article><div class="date">Sep 2022 – Jan 2023</div><div><h3>Car Detailer &amp; Porter</h3><strong>The Garage Auto Body Shop</strong><p>I prepared vehicles for pickup and checked that service and inspection steps were complete before handing them back to customers.</p></div></article>
+ </div>
+
+    </section>
+    <section id="lab" hidden aria-labelledby="lab-title">
+      <div class="head"><h2 id="lab-title">Motion Lab<b>.</b></h2>
+        <div class="tabs"><button aria-pressed="true" id="effects">20 effects</button><button aria-pressed="false" id="micro">11 interactions</button></div>
+      </div>
+      <div class="workbench">
+        <div class="viewer">
+          <div id="stage"></div>
+          <div class="transport">
+            <button class="iconbtn" id="prev" aria-label="Previous effect"><span data-icon="prev"></span></button>
+            <div><div id="effectName" aria-live="polite"></div><div id="effectIndex"></div></div>
+            <button id="freeze" class="iconbtn" aria-label="Pause"></button>
+            <button class="iconbtn" id="replay" aria-label="Replay"><span data-icon="replay"></span></button>
+            <button class="iconbtn" id="nextFx" aria-label="Next effect"><span data-icon="forward"></span></button>
+          </div>
+        </div>
+        <div id="library" role="group" aria-label="Choose a motion example"></div>
+      </div>
+    </section>
+    <section id="arcade" hidden aria-label="Arcade">
+      <div id="game">
+        <canvas id="runway" aria-label="Orbital Run game area"></canvas>
+        <div class="hud"><div id="lives" aria-label="Three shields"></div><div class="charge"><i></i></div><span id="score">0 / 20</span><button class="iconbtn" id="pause" aria-label="Pause game" hidden></button></div>
+        <div id="splash">
+          <div class="role" id="mission">Arcade</div>
+          <h2 id="gameTitle">Orbital Run<b>.</b></h2>
+          <p id="gameText">Collect 20 crystals and dodge the asteroids. You have three shields.</p>
+          <button id="start" class="btn primary"><span data-icon="pad"></span><span>Start game</span></button>
+          <span id="best"></span>
+        </div>
+      </div>
+      <div class="instructions">Steer with the arrow keys, WASD, your mouse, or a finger. Press P to pause.</div>
+    </section>
+    <section id="contact" hidden aria-labelledby="contact-title">
+      <div class="role"><i class="spark"></i>Contact</div><h2 id="contact-title">Let’s talk<b>.</b></h2>
+      <p>Have a project in mind or a role you think I’d fit?</p>
+      <div class="email"><a class="underline" href="mailto:markomat@sheridancollege.ca">markomat@sheridancollege.ca</a><button class="btn secondary" id="copy" title="Copy email address" aria-label="Copy email address"><span data-icon="copy"></span><span class="copied">Copied</span></button></div>
+      <div class="links"><a class="underline" href="https://github.com/itsMateja" rel="noopener" target="_blank"><span data-icon="github"></span>GitHub</a><a class="underline" href="https://www.linkedin.com/in/mateja-markovic04" rel="noopener" target="_blank"><span data-icon="linkedin"></span>LinkedIn</a></div>
+    </section>
+    <nav class="next-port" aria-label="Travel"><a class="back" href="#home"><span data-icon="orbit"></span>Solar system</a><a id="nextPort" href="#projects"><span data-icon="rocket"></span><span>Jump to Projects</span></a></nav>
+  </div>
+</main>
+<dialog id="modal" aria-labelledby="m-title">
+  <button class="iconbtn close" aria-label="Close" autofocus><span data-icon="close"></span></button>
+  <div id="inside"></div>
+</dialog>
+<div class="toast" role="status"></div>
+<div id="travel" hidden aria-hidden="true"><img alt=""><canvas></canvas><strong></strong></div>
+<div id="reticle" hidden></div>
+</body>
+</html>

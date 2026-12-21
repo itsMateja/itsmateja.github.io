@@ -1,0 +1,94 @@
+.workbench{display:grid;grid-template-columns:minmax(0,1.28fr) minmax(410px,1fr);gap:3.5vw;align-items:start}
+.viewer,#game{overflow:hidden;border-radius:22px;background:#090b1b;border:1px solid var(--line)}
+.viewer{position:sticky;top:20px}
+#stage{display:grid;place-items:center;aspect-ratio:1.6;position:relative;background:radial-gradient(ellipse at center,#201c42,#090a18)}
+#stage canvas{width:100%;height:auto}
+#stage small{position:absolute;bottom:8%;text-align:center;color:var(--text)}
+.transport,.tabs,.example,.pick,.test,.hud,.hud>div,#lives{display:flex;align-items:center}
+.transport{padding:14px;gap:7px;border-top:1px solid var(--line)}
+.transport>div{flex:1}
+#effectName{font-weight:600;font-size:17px}
+#effectIndex{font:12px var(--mono);letter-spacing:.1em;color:var(--muted);margin-top:4px}
+#library{display:grid;grid-template-columns:1fr 1fr;column-gap:22px}
+#library button{text-align:left;padding:13px 8px;line-height:1.2;border-bottom:1px solid var(--line);font-size:clamp(14px,1.1vw,18px);transition:color .3s,padding .35s;text-wrap:balance}
+#library button:is(:hover,[aria-pressed=true]){color:var(--accent);padding-left:16px}
+#library button[aria-pressed=true]{border-color:var(--accent)}
+.tabs{border:1px solid var(--line);border-radius:42px;padding:4px;background:#09091791}
+.tabs button{border-radius:37px;font-size:15px;padding:9px 17px;color:var(--text)}
+.tabs button[aria-pressed=true]{color:#120d21;background:var(--accent)}
+.example{position:relative;font-size:clamp(18px,1.6vw,30px);font-weight:550}
+.test{gap:15px;padding:15px 30px;border-radius:60px;background:#ddd5ff;color:#151134;font-weight:640;position:relative}
+.test svg{width:1.2em;transition:transform .45s var(--ease)}
+.test .tilt{background:#e2dafe;color:#111129;padding:10px;border-radius:50%;display:flex;transition:transform .4s}
+.test.lift{padding:8px 9px 8px 26px;background:#030413;color:white}
+.handoff{display:block}
+.test.relay{background:white}
+.test.relay svg{width:1.45em}
+.test.fill{overflow:hidden;isolation:isolate;transition:color .33s}
+.fill i{position:absolute;z-index:-1;right:22%;width:9px;height:9px;background:#4e28b8;transform:scale(0);transition:transform .5s var(--ease)}
+.fill:hover,.firing .fill{color:white}
+.fill:hover i,.firing .fill i{transform:scale(45)}
+.test.trace,.test.brackets,.test.ring{border:1px solid #ffffff4d;background:#080717bb;color:white}
+.test.brackets{border-radius:2px}
+.brackets:before,.brackets:after{content:"";position:absolute;inset:-16px;pointer-events:none;border:2px solid var(--accent);clip-path:polygon(0 0,16px 0,16px 100%,0 100%,0 calc(100% - 16px),100% calc(100% - 16px),100% 100%,calc(100% - 16px) 100%,calc(100% - 16px) 0,100% 0,100% 16px,0 16px);transition:.38s var(--ease)}
+.brackets:after{display:none}
+.brackets:hover:before,.firing .brackets:before{inset:-5px}
+.sent{width:10em;justify-content:center;white-space:nowrap;transition:width .45s var(--ease),background .3s}
+.sent.ok{width:7em;background:#a6ffd6}
+.pick{gap:12px}
+.pick button{background:#181835;border:1px solid #ffffff22;padding:3px;border-radius:14px}
+.pick img{width:clamp(64px,6.6vw,100px);mix-blend-mode:screen}
+.pick button[aria-pressed=true]{border-color:#eaa6ff}
+.pick button[aria-pressed=true] img{animation:hop .57s var(--ease)}
+@keyframes hop{45%{transform:translateY(-28%) rotate(15deg)}}
+.turned svg{transform:rotate(45deg)}
+.ring:before{content:"";width:38px;height:38px;position:absolute;top:15px;left:20px;border-radius:100%;border:1px solid var(--accent);transform:translate(-200%,70%) scale(.4);transition:.5s var(--ease)}
+.ring:hover:before,.firing .ring:before{transform:translate(115%,0) scale(1.7)}
+#game{position:relative;height:clamp(435px,65svh,850px);background:linear-gradient(180deg,#05092177,#070c20af),url(assets/space.webp) center / cover;isolation:isolate;user-select:none}
+#game:before{content:"";position:absolute;width:68%;aspect-ratio:1;top:18%;left:-26%;background:url(assets/frost.webp) center / contain;mix-blend-mode:screen;opacity:.28;transform:rotate(150deg);z-index:-1}
+#runway{width:100%;height:100%;position:absolute;inset:0;touch-action:none}
+.hud{position:absolute;inset:0 0 auto;padding:10px 22px;gap:18px;height:60px;background:linear-gradient(#06081be6,transparent);font:15px var(--mono);pointer-events:none}
+#lives{gap:6px}
+#lives i{width:16px;height:19px;clip-path:polygon(50% 0,100% 20%,88% 74%,50% 100%,12% 74%,0 20%);background:#ffffff3d}
+#lives i.full{background:#bcaaff}
+.charge{flex:1;height:5px;border-radius:5px;overflow:hidden;background:var(--line)}
+.charge i{background:#75f9ff;height:100%;transition:width .25s}
+#pause{pointer-events:auto;background:#171929;width:37px;height:37px}
+#splash{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:#07091d52;padding:1rem;backdrop-filter:blur(2px)}
+#splash h2{font-size:clamp(48px,7vw,105px);margin:16px 0}
+#splash p{font-size:18px;color:#e0e1ee;max-width:390px;line-height:1.5;margin-bottom:24px}
+#splash .role,#best{color:var(--accent)}
+#best:not(:empty){margin-top:22px}
+.instructions{color:var(--text);text-align:center;margin-top:16px;font-size:15px}
+@media(max-width:1040px){
+  .workbench{grid-template-columns:1fr}
+  .viewer{position:static}
+  #library{grid-template-columns:repeat(3,1fr)}
+  #stage{max-height:440px}
+  #stage canvas{width:auto;height:auto;max-width:100%;max-height:440px;min-width:0}
+}
+@media(max-width:620px){
+ .tabs button{font-size:14px;padding:8px 14px}
+ #library{grid-template-columns:1fr 1fr;column-gap:8px}
+ #library button{padding:12px 4px;font-size:14px;min-height:46px}
+ #library button:is(:hover,[aria-pressed=true]){padding-left:8px}
+ #effectName{font-size:14px;line-height:1.1}
+ #effectIndex{font-size:11px}
+ .transport{gap:3px;padding:10px 5px}
+ .transport .iconbtn{width:35px;height:35px}
+ .transport .iconbtn svg{width:18px}
+ #stage small{font-size:12px}
+ #game{height:65svh;min-height:370px}
+ #splash p{font-size:16px}
+ .hud{padding:8px 14px;gap:10px}
+ #splash h2{font-size:13vw}
+ #best{font-size:11px}
+ .hot span{font-size:.72rem;padding:4px}
+ .hot.mug span{transform:translateX(8px)}
+ .hot.phones span{transform:translateX(-10px)}
+ .keys span{display:none}
+ #desk.reveal .mouse span{transform:translate(-15%,10px)}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition:none!important;scroll-behavior:auto!important}
+}
